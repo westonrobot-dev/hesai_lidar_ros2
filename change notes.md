@@ -5,6 +5,9 @@
 ## Added
 1. Added `ros.drop_empty_points` (default `false`): when `true`, points at the sensor origin (no return) are left out of the ROS point cloud and its `width` shrinks to match. About half of a JT128 frame. Only the ROS 2 wrapper reads it.
 
+## Modified
+1. The IMU message is published in ROS units: linear acceleration in m/s² (SDK g × 9.80665) and angular velocity in rad/s (SDK deg/s × π/180), ROS 1 and ROS 2. Consumers that converted deg/s or g themselves must drop that conversion.
+
 ## V2.0.12
 
 ### Monday April 27th, 2026 20:47:57
